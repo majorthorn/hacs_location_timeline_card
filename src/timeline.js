@@ -35,7 +35,7 @@ function renderSegment(segment, index, options) {
           <div class="entry stay" data-segment-index="${index}" data-segment-type="stay">
             <div class="left-icon">
               <div class="icon-tile">
-                <ha-icon class="stay-icon" icon="${segment.zoneIcon || "mdi:map-marker"}"></ha-icon>
+                <ha-icon class="stay-icon" icon="${escapeHtml(segment.zoneIcon || "mdi:map-marker")}"></ha-icon>
               </div>
             </div>
             <div class="line-slot">
@@ -61,7 +61,7 @@ function renderSegment(segment, index, options) {
               <div class="spine-overlay"></div>
             </div>
             <div class="content location travel">
-              <ha-icon class="move-icon" icon="${segment.activityIcon || "mdi:chart-line-variant"}"></ha-icon>
+              <ha-icon class="move-icon" icon="${escapeHtml(segment.activityIcon || "mdi:chart-line-variant")}"></ha-icon>
               <div class="title">${escapeHtml(capitalizeFirst(segment.activityName || localize("timeline.moving")))}<span class="meta"> - ${formatDistance(segment.distanceM, options.distanceUnit)}</span></div>
             </div>
             <div class="content time">
